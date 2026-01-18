@@ -1,0 +1,269 @@
+# ContactOut 爬虫项目 .gitignore
+
+# ================================
+# 敏感信息和配置文件
+# ================================
+.env
+*.env
+.env.local
+.env.production
+config_local.json
+secrets.json
+
+# ================================
+# 数据文件
+# ================================
+# CSV输出文件
+*.csv
+ContactOut_Profiles_*.csv
+ContactOut_Profiles_RealTime_*.csv
+
+# Excel文件
+*.xlsx
+*.xls
+
+# JSON数据文件
+data_*.json
+profiles_*.json
+emergency_backup_*.json
+
+# 进度备份文件
+scraping_progress_backup.json
+progress_*.json
+
+# ================================
+# 日志文件
+# ================================
+logs/
+*.log
+*.log.*
+contactout_profiles_scraper.log
+error.log
+debug.log
+performance.log
+
+# ================================
+# 临时文件和缓存
+# ================================
+temp/
+cache/
+tmp/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ================================
+# 浏览器相关
+# ================================
+# ChromeDriver
+chromedriver
+chromedriver.exe
+geckodriver
+geckodriver.exe
+
+# 浏览器配置文件
+chrome_profile/
+firefox_profile/
+browser_data/
+
+# 截图文件
+screenshots/
+*.png
+*.jpg
+*.jpeg
+errors/screenshots/
+
+# ================================
+# 数据库文件
+# ================================
+*.db
+*.sqlite
+*.sqlite3
+data.db
+contactout.db
+
+# ================================
+# 备份文件
+# ================================
+backup/
+backups/
+*.backup
+*.bak
+emergency_backups/
+data/backup/
+contactout_backup_*.zip
+
+# ================================
+# 监控和分析文件
+# ================================
+monitoring/
+performance_*.json
+system_stats.json
+memory_usage.log
+
+# ================================
+# IDE和编辑器文件
+# ================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# ================================
+# 操作系统文件
+# ================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ================================
+# 虚拟环境
+# ================================
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+.ENV/
+.env/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ================================
+# 包管理器文件
+# ================================
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# conda
+.conda/
+
+# ================================
+# 构建和分发文件
+# ================================
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ================================
+# 文档生成文件
+# ================================
+docs/_build/
+.readthedocs.yml
+
+# ================================
+# 测试文件
+# ================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# ================================
+# 自定义忽略
+# ================================
+# 个人配置文件
+my_config.json
+personal_settings.json
+
+# 测试数据
+test_data/
+sample_data/
+
+# 大文件
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# 临时脚本
+temp_*.py
+test_*.py
+debug_*.py
+
+# 输出目录
+output/
+results/
+exports/

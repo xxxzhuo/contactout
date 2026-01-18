@@ -1,0 +1,152 @@
+{
+  "project": {
+    "name": "ContactOut 爬虫项目",
+    "version": "6.0",
+    "description": "优化版 ContactOut 个人资料爬虫",
+    "author": "ContactOut Scraper Team",
+    "license": "MIT"
+  },
+  "scraping": {
+    "target_url": "https://contactout.com",
+    "search_path": "/search",
+    "login_path": "/login",
+    "max_pages": 999999,
+    "max_profiles_per_page": 100,
+    "request_timeout": 15,
+    "page_load_wait": 3,
+    "max_retries": 3,
+    "retry_delay": 5
+  },
+  "browser": {
+    "driver": "chrome",
+    "headless": false,
+    "incognito": true,
+    "disable_images": false,
+    "disable_javascript": false,
+    "window_size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "user_agent_rotation": true,
+    "stealth_mode": true
+  },
+  "data_extraction": {
+    "fields": [
+      "姓名",
+      "当前职位",
+      "公司名称",
+      "工作地点",
+      "教育背景",
+      "LinkedIn链接",
+      "GitHub链接",
+      "Twitter链接",
+      "Facebook链接",
+      "所有联系方式",
+      "完整个人信息"
+    ],
+    "required_fields": ["姓名", "当前职位"],
+    "min_valid_fields": 3
+  },
+  "output": {
+    "format": "csv",
+    "encoding": "utf-8",
+    "realtime_save": true,
+    "backup_interval": 5,
+    "filename_template": "ContactOut_Profiles_RealTime_{timestamp}.csv",
+    "include_timestamp": true,
+    "remove_duplicates": true
+  },
+  "countries": [
+    "United%20States", "Canada", "United%20Kingdom", "Australia", "Germany",
+    "France", "Netherlands", "Sweden", "Norway", "Denmark", "Finland",
+    "Switzerland", "Austria", "Belgium", "Ireland", "New%20Zealand",
+    "Singapore", "Japan", "South%20Korea", "Israel", "Italy", "Spain",
+    "Portugal", "Poland", "Czech%20Republic", "Hungary", "Estonia",
+    "Latvia", "Lithuania", "Slovenia", "Slovakia", "Croatia", "Romania",
+    "Bulgaria", "Greece", "Cyprus", "Malta", "Luxembourg", "Iceland",
+    "Liechtenstein", "Monaco", "San%20Marino", "Vatican%20City", "Andorra"
+  ],
+  "country_names": {
+    "United%20States": "美国",
+    "Canada": "加拿大",
+    "United%20Kingdom": "英国",
+    "Australia": "澳大利亚",
+    "Germany": "德国",
+    "France": "法国",
+    "Netherlands": "荷兰",
+    "Sweden": "瑞典",
+    "Norway": "挪威",
+    "Denmark": "丹麦",
+    "Finland": "芬兰",
+    "Switzerland": "瑞士",
+    "Austria": "奥地利",
+    "Belgium": "比利时",
+    "Ireland": "爱尔兰",
+    "New%20Zealand": "新西兰",
+    "Singapore": "新加坡",
+    "Japan": "日本",
+    "South%20Korea": "韩国",
+    "Israel": "以色列",
+    "Italy": "意大利",
+    "Spain": "西班牙",
+    "Portugal": "葡萄牙",
+    "Poland": "波兰",
+    "Czech%20Republic": "捷克",
+    "Hungary": "匈牙利"
+  },
+  "surnames": [
+    "Ai", "An", "Ao", "Ba", "Bi", "Bo", "Bu", "Ce", "Ci", "Da", "De", "Di", "Du",
+    "Fa", "Fo", "Fu", "Ga", "Ge", "Gu", "He", "Hu", "Ji", "Ju", "Ka", "Ke", "Ku",
+    "La", "Le", "Li", "Lu", "Ma", "Mi", "Mo", "Mu", "Na", "Ne", "Ni", "Nu", "Pa",
+    "Pi", "Po", "Pu", "Qi", "Qu", "Re", "Ri", "Se", "Si", "Su", "Ta", "Te", "Ti",
+    "Tu", "Wo", "Wu", "Xi", "Xu", "Ye", "Yi", "Yu", "Za", "Ze", "Zi", "Zu"
+  ],
+  "selectors": {
+    "main_container": "//*[@id='page-content']/div[2]/div/div[3]",
+    "login_form": {
+      "email": "//*[@id='login-form']/div[1]/div/div/input",
+      "password": "//*[@id='login-form']/div[2]/div/div/input"
+    },
+    "profile_elements": [
+      ".//div[contains(@class, 'border') or contains(@class, 'card')]",
+      ".//div[.//span[contains(@class, 'font-semibold')]]",
+      ".//div[.//a[contains(@href, 'linkedin.com')]]"
+    ],
+    "expand_buttons": [
+      ".//button[contains(.//span, '...more')]",
+      ".//button[contains(text(), 'Show more')]",
+      ".//span[contains(text(), '...')]//ancestor::button[1]"
+    ]
+  },
+  "logging": {
+    "level": "INFO",
+    "console": true,
+    "file": false,
+    "file_path": "logs/contactout.log",
+    "max_file_size": "10MB",
+    "backup_count": 5,
+    "format": "%(asctime)s - %(levelname)s - %(message)s"
+  },
+  "security": {
+    "enable_proxy": true,
+    "proxy_rotation": false,
+    "request_interval": 1,
+    "random_delay": false,
+    "stealth_headers": true,
+    "disable_webdriver_detection": true
+  },
+  "performance": {
+    "concurrent_threads": 1,
+    "memory_limit": "2GB",
+    "cpu_limit": 80,
+    "enable_caching": false,
+    "cache_duration": 3600
+  },
+  "error_handling": {
+    "continue_on_error": true,
+    "save_error_screenshots": false,
+    "error_screenshot_path": "errors/screenshots",
+    "emergency_backup": true,
+    "emergency_backup_path": "emergency_backups"
+  }
+}
